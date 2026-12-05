@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Camilo Pérez (@Kaemeele) — Desarrollador Full-Stack & Mobile</title>
+  <meta name="description" content="Portafolio de Camilo Elías Pérez Soto (@Kaemeele). Desarrollador Full-Stack y Mobile en Santiago, Chile: React, TypeScript, Spring Boot, Microservicios, Kotlin y Docker." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#inicio" class="brand">
+        <span class="brand-dot"></span>
+        <span>Kaemeele<span class="accent">.dev</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="#proyectos">Proyectos</a>
+        <a href="#stack">Stack</a>
+        <a href="#sobre-mi">Sobre mí</a>
+        <a href="#contacto" class="btn btn-sm btn-primary">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section id="inicio" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="badge">
+            <span class="pulse"></span>
+            Disponible para proyectos & oportunidades · Santiago, Chile
+          </div>
+          <h1>
+            Camilo Elías <span class="gradient-text">Pérez Soto</span>
+          </h1>
+          <p class="subtitle">
+            Desarrollador <strong>Full-Stack &amp; Mobile</strong> enfocado en arquitecturas escalables con
+            <strong>React, TypeScript, Spring Boot (Microservicios), Kotlin y Docker</strong>.
+          </p>
+          <div class="hero-actions">
+            <a href="#proyectos" class="btn btn-primary">Ver Proyectos</a>
+            <a href="https://github.com/Kaemeele" target="_blank" rel="noreferrer" class="btn btn-ghost">
+              GitHub (@Kaemeele) ↗
+            </a>
+          </div>
+          <div class="stats">
+            <div class="stat">
+              <span class="stat-value">5+</span>
+              <span class="stat-label">Proyectos Públicos</span>
+            </div>
+            <div class="stat">
+              <span class="stat-value">10+</span>
+              <span class="stat-label">Microservicios Spring</span>
+            </div>
+            <div class="stat">
+              <span class="stat-value">Full-Stack</span>
+              <span class="stat-label">Web · API · Android</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="terminal-card" aria-label="Resumen técnico">
+          <div class="terminal-header">
+            <span class="dot red"></span>
+            <span class="dot yellow"></span>
+            <span class="dot green"></span>
+            <span class="terminal-title">kaemeele@portfolio:~</span>
+          </div>
+          <pre class="terminal-body"><code><span class="cmd">$ whoami</span>
+Camilo Pérez (@Kaemeele)
+
+<span class="cmd">$ cat stack.json</span>
+{
+  "frontend": ["React", "TypeScript", "Vite", "Tailwind"],
+  "backend":  ["Java", "Spring Boot", "Node.js", "Express"],
+  "mobile":   ["Android", "Kotlin", "Jetpack Compose"],
+  "infra":    ["Docker", "Nginx", "MySQL", "Kafka", "CI/CD"]
+}
+
+<span class="cmd">$ status</span>
+<span class="ok">✓</span> Listo para construir software en producción.</code></pre>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="proyectos" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">PORTAFOLIO</span>
+            <h2>Proyectos Destacados</h2>
+          </div>
+          <div class="filters" role="tablist" aria-label="Filtrar proyectos">
+            <button class="filter-btn active" data-filter="all">Todos</button>
+            <button class="filter-btn" data-filter="fullstack">Full-Stack</button>
+            <button class="filter-btn" data-filter="mobile">Mobile / Kotlin</button>
+            <button class="filter-btn" data-filter="backend">Microservicios</button>
+          </div>
+        </div>
+
+        <div id="projects-grid" class="projects-grid"></div>
+      </div>
+    </section>
+
+    <!-- Stack -->
+    <section id="stack" class="section section-alt">
+      <div class="container">
+        <span class="eyebrow">TECNOLOGÍAS</span>
+        <h2>Stack Tecnológico</h2>
+        <div class="stack-grid">
+          <div class="stack-card">
+            <h3>Frontend</h3>
+            <p>Interfaces modernas, responsivas y tipadas.</p>
+            <div class="tags">
+              <span>React 19</span><span>TypeScript</span><span>Vite</span><span>Tailwind CSS</span><span>HTML5 / CSS3</span>
+            </div>
+          </div>
+          <div class="stack-card">
+            <h3>Backend &amp; APIs</h3>
+            <p>APIs REST seguras, microservicios y mensajería.</p>
+            <div class="tags">
+              <span>Java 17+</span><span>Spring Boot</span><span>Spring Cloud</span><span>JWT</span><span>Node.js / Express</span>
+            </div>
+          </div>
+          <div class="stack-card">
+            <h3>Mobile (Android)</h3>
+            <p>Apps nativas con hardware, sensores y Compose.</p>
+            <div class="tags">
+              <span>Kotlin</span><span>Jetpack Compose</span><span>Material 3</span><span>Bluetooth / OBD2</span><span>GPS</span>
+            </div>
+          </div>
+          <div class="stack-card">
+            <h3>Infraestructura &amp; Datos</h3>
+            <p>Contenedores, proxies inversos y pipelines.</p>
+            <div class="tags">
+              <span>Docker Compose</span><span>Nginx</span><span>MySQL</span><span>Apache Kafka</span><span>GitHub Actions</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="sobre-mi" class="section">
+      <div class="container about-box">
+        <div>
+          <span class="eyebrow">PERFIL</span>
+          <h2>Sobre mí</h2>
+          <p>
+            Soy estudiante y desarrollador Full-Stack en <strong>Santiago, Chile</strong>, apasionado por unir
+            el diseño de interfaces limpias con arquitecturas backend sólidas y aplicaciones Android nativas.
+          </p>
+          <p>
+            He trabajado integrando ecosistemas completos —desde microservicios con Eureka, API Gateway y Kafka
+            hasta launchers automotrices en Kotlin con telemetría en tiempo real— priorizando código mantenible,
+            documentación clara y despliegue reproducible con Docker.
+          </p>
+        </div>
+        <div class="about-highlights">
+          <div class="highlight-item">
+            <strong>Arquitectura End-to-End</strong>
+            <span>Del diseño UI en React/Compose hasta la base de datos y contenedores Docker.</span>
+          </div>
+          <div class="highlight-item">
+            <strong>Calidad y Automatización</strong>
+            <span>Tests unitarios, TypeScript estricto y flujos CI con GitHub Actions.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contacto" class="section section-alt">
+      <div class="container contact-box">
+        <span class="eyebrow">CONTACTO</span>
+        <h2>¿Hablamos?</h2>
+        <p>Puedes revisar mi código en GitHub o escribirme directamente para colaborar en proyectos.</p>
+        <div class="contact-actions">
+          <a href="https://github.com/Kaemeele" target="_blank" rel="noreferrer" class="btn btn-primary">
+            Visitar GitHub ↗
+          </a>
+          <a href="mailto:tu-correo@ejemplo.com" class="btn btn-ghost">
+            Enviar Correo
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>© <span id="year"></span> Camilo Elías Pérez Soto (@Kaemeele)</span>
+      <span>Santiago, Chile</span>
+    </div>
+  </footer>
+
+  <!-- Modal -->
+  <div id="project-modal" class="modal" hidden aria-hidden="true">
+    <div class="modal-backdrop" data-close="true"></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button class="modal-close" data-close="true" aria-label="Cerrar">✕</button>
+      <span id="modal-badge" class="eyebrow"></span>
+      <h3 id="modal-title"></h3>
+      <p id="modal-desc" class="modal-desc"></p>
+      <div id="modal-highlights" class="modal-highlights"></div>
+      <div id="modal-tags" class="tags"></div>
+      <div class="modal-footer">
+        <a id="modal-link" href="#" target="_blank" rel="noreferrer" class="btn btn-primary">
+          Ver Repositorio en GitHub ↗
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
