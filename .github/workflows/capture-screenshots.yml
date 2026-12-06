@@ -57,23 +57,27 @@ jobs:
           }
 
           if (mode === 'huertohogar') {
-            await page.addInitScript(() => {
-              localStorage.setItem('token', 'demo-jwt-token');
-              localStorage.setItem('role', 'ADMIN');
-            });
             await page.route('**/*', async (route) => {
               const req = route.request();
               if (!['xhr', 'fetch'].includes(req.resourceType())) return route.continue();
-              const products = [
-                { id: 1, name: 'Palta Hass Orgánica', category: 'Frutas', price: 4990, stock: 25, unit: 'kg' },
-                { id: 2, name: 'Tomate Limachino', category: 'Verduras', price: 2490, stock: 40, unit: 'kg' },
-                { id: 3, name: 'Miel de Ulmo Pura', category: 'Orgánicos', price: 6990, stock: 12, unit: 'frasco' },
-                { id: 4, name: 'Manzana Fuji', category: 'Frutas', price: 1990, stock: 50, unit: 'kg' },
-              ];
+              const isCategories = req.url().toLowerCase().includes('categor');
+              const data = isCategories
+                ? [
+                    { id: 1, nombre: 'Frutas Frescas' },
+                    { id: 2, nombre: 'Verduras Orgánicas' },
+                    { id: 3, nombre: 'Productos Orgánicos' },
+                    { id: 4, nombre: 'Productos Lácteos' },
+                  ]
+                : [
+                    { id: 1, codigo: 'FR001', nombre: 'Manzanas Fuji', categoria: 'Frutas Frescas', precio: 1990, stock: 50, imagen: '/assets/manzanas.jpg', enOferta: true, precioOferta: 1590 },
+                    { id: 2, codigo: 'VR001', nombre: 'Zanahorias Orgánicas', categoria: 'Verduras Orgánicas', precio: 1490, stock: 40, imagen: '/assets/zanahorias.jpg', enOferta: false },
+                    { id: 3, codigo: 'PO001', nombre: 'Miel Orgánica', categoria: 'Productos Orgánicos', precio: 5990, stock: 20, imagen: '/assets/miel.jpg', enOferta: true, precioOferta: 4990 },
+                    { id: 4, codigo: 'PL001', nombre: 'Leche Entera Fresca', categoria: 'Productos Lácteos', precio: 1690, stock: 30, imagen: '/assets/leche.jpg', enOferta: false },
+                  ];
               await route.fulfill({
                 status: 200,
                 contentType: 'application/json',
-                body: JSON.stringify(products),
+                body: JSON.stringify(data),
               });
             });
           }
