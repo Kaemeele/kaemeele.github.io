@@ -47,9 +47,10 @@ jobs:
             local subdir="$2"
             local outname="$3"
             echo "=== Capturing $repo ($subdir) ==="
-            rm -rf /tmp/target_repo
-            git clone --depth 1 "https://github.com/Kaemeele/${repo}.git" /tmp/target_repo
-            cd "/tmp/target_repo/${subdir}"
+            local dir="/tmp/repo_${outname}"
+            rm -rf "$dir"
+            git clone --depth 1 "https://github.com/Kaemeele/${repo}.git" "$dir"
+            cd "${dir}/${subdir}"
             npm install --no-audit --no-fund
             npx vite --port 4173 --host 127.0.0.1 >/tmp/vite.log 2>&1 &
             VITE_PID=$!
@@ -59,7 +60,8 @@ jobs:
             done
             NODE_PATH=/tmp/pw/node_modules node /tmp/pw/snap.mjs http://127.0.0.1:4173 "${GITHUB_WORKSPACE}/public/screenshots/${outname}.png"
             kill $VITE_PID || true
-            wait $VITE_PID 2>/dev/null || true
+            pkill -f "vite" || true
+            sleep 1
             cd "${GITHUB_WORKSPACE}"
           }
 
