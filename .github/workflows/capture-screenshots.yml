@@ -29,11 +29,46 @@ jobs:
           cat << 'EOF' > /tmp/pw/snap.mjs
           import { chromium } from 'playwright';
 
-          const [url, outPath] = process.argv.slice(2);
+          const [url, outPath, mode] = process.argv.slice(2);
           const browser = await chromium.launch();
           const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
+
+          page.on('pageerror', (err) => console.error('PAGEERROR:', err.message));
+
+          if (mode === 'biblioteca') {
+            await page.route('**/api/**', async (route) => {
+              const books = [
+                { id: 1, title: 'Clean Code', author: 'Robert C. Martin', isbn: '978-0132350884', year: 2008, available: true },
+                { id: 2, title: 'Designing Data-Intensive Applications', author: 'Martin Kleppmann', isbn: '978-1449373320', year: 2017, available: true },
+                { id: 3, title: 'Spring in Action', author: 'Craig Walls', isbn: '978-1617297571', year: 2022, available: false },
+                { id: 4, title: 'Kotlin in Action', author: 'Dmitry Jemerov', isbn: '978-1617293290', year: 2017, available: true },
+              ];
+              await route.fulfill({
+                status: 200,
+                contentType: 'application/json',
+                body: JSON.stringify(books),
+              });
+            });
+          }
+
+          if (mode === 'huertohogar') {
+            await page.route('**/api/**', async (route) => {
+              const products = [
+                { id: 1, name: 'Palta Hass Orgánica', category: 'Frutas', price: 4990, stock: 25, unit: 'kg' },
+                { id: 2, name: 'Tomate Limachino', category: 'Verduras', price: 2490, stock: 40, unit: 'kg' },
+                { id: 3, name: 'Miel de Ulmo Pura', category: 'Orgánicos', price: 6990, stock: 12, unit: 'frasco' },
+                { id: 4, name: 'Manzana Fuji', category: 'Frutas', price: 1990, stock: 50, unit: 'kg' },
+              ];
+              await route.fulfill({
+                status: 200,
+                contentType: 'application/json',
+                body: JSON.stringify(products),
+              });
+            });
+          }
+
           await page.goto(url, { waitUntil: 'networkidle', timeout: 30000 }).catch(() => {});
-          await page.waitForTimeout(2000);
+          await page.waitForTimeout(2500);
           await page.screenshot({ path: outPath, fullPage: false });
           await browser.close();
           console.log('Saved:', outPath);
@@ -58,7 +93,7 @@ jobs:
               if curl -s http://127.0.0.1:4173 >/dev/null; then break; fi
               sleep 1
             done
-            NODE_PATH=/tmp/pw/node_modules node /tmp/pw/snap.mjs http://127.0.0.1:4173 "${GITHUB_WORKSPACE}/public/screenshots/${outname}.png"
+            NODE_PATH=/tmp/pw/node_modules node /tmp/pw/snap.mjs http://127.0.0.1:4173 "${GITHUB_WORKSPACE}/public/screenshots/${outname}.png" "${outname}"
             kill $VITE_PID || true
             pkill -f "vite" || true
             sleep 1
@@ -78,6 +113,6 @@ jobs:
           if git diff --cached --quiet; then
             echo "No changes to commit"
           else
-            git commit -m "chore: capture project screenshots via Playwright"
+            git commit -m "chore: recapture biblioteca and huertohogar screenshots with API mocks"
             git push
           fi
