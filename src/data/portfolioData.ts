@@ -1,4 +1,4 @@
-export type ProjectCategory = 'all' | 'fullstack' | 'mobile' | 'microservices';
+export type ProjectCategory = 'all' | 'fullstack' | 'mobile' | 'microservices' | 'java-kotlin';
 
 export interface ProjectCard {
   id: string;
@@ -140,6 +140,69 @@ export const PROJECTS: ProjectCard[] = [
     metrics: [
       { label: 'PATRÓN', value: 'MVC / CAPAS' },
       { label: 'BUILD', value: 'MAVEN + VITE' },
+    ],
+  },
+  {
+    id: 'proyectos-java-duoc',
+    code: 'OP-06 // JAVA DESKTOP & JDBC',
+    tier: 'A-RANK',
+    title: 'Proyectos Java Duoc UC',
+    subtitle: 'POO, Swing, MVC, DAO & MySQL JDBC',
+    categories: ['java-kotlin'],
+    summary:
+      'Colección de proyectos en Java aplicando Programación Orientada a Objetos, interfaces gráficas en Swing, patrón MVC/DAO y persistencia con MySQL JDBC.',
+    highlights: [
+      'Arquitectura MVC + DAO desacoplada para acceso a datos relacionales.',
+      'Conexión directa a MySQL mediante JDBC con manejo seguro de consultas.',
+      'Interfaces de escritorio en Java Swing orientadas a gestión administrativa.',
+    ],
+    stack: ['Java', 'Swing', 'MVC / DAO', 'MySQL', 'JDBC'],
+    repoUrl: 'https://github.com/Kaemeele/proyectos-java-duoc',
+    metrics: [
+      { label: 'PATRÓN', value: 'MVC + DAO' },
+      { label: 'DB', value: 'MYSQL JDBC' },
+    ],
+  },
+  {
+    id: 'coworkhub',
+    code: 'OP-07 // KOTLIN CONSOLE',
+    tier: 'A-RANK',
+    title: 'CoWorkHub',
+    subtitle: 'Gestión de Coworking · Corrutinas & Tests',
+    categories: ['java-kotlin'],
+    summary:
+      'Sistema en Kotlin para la gestión de espacios de coworking con Programación Orientada a Objetos, operaciones asíncronas mediante corrutinas y pruebas unitarias.',
+    highlights: [
+      'Modelado de salas, reservas y tarifas aplicando POO en Kotlin.',
+      'Ejecución asíncrona con kotlinx-coroutines.',
+      'Suite de pruebas unitarias automatizadas con Gradle.',
+    ],
+    stack: ['Kotlin', 'Gradle', 'Corrutinas', 'POO', 'Unit Tests'],
+    repoUrl: 'https://github.com/Kaemeele/CoWorkHub',
+    metrics: [
+      { label: 'ASYNC', value: 'COROUTINES' },
+      { label: 'CALIDAD', value: 'UNIT TESTS' },
+    ],
+  },
+  {
+    id: 'saludtotal',
+    code: 'OP-08 // KOTLIN CONSOLE',
+    tier: 'A-RANK',
+    title: 'SaludTotal',
+    subtitle: 'Gestión de Boxes Médicos · Sealed Class',
+    categories: ['java-kotlin'],
+    summary:
+      'Aplicación de consola en Kotlin para gestionar ingreso, salida, cálculo de tarifas y cierre de turno de boxes médicos con estados tipados y corrutinas.',
+    highlights: [
+      'Jerarquía polimórfica de boxes (General, Especialidad, Urgencia) y estados con sealed class.',
+      'Simulación de sensores físicos mediante corrutinas (suspend fun / delay).',
+      'Consultas funcionales con filter, map, sumOf y groupBy.',
+    ],
+    stack: ['Kotlin', 'Gradle', 'Sealed Class', 'Corrutinas', 'POO'],
+    repoUrl: 'https://github.com/Kaemeele/SaludTotal',
+    metrics: [
+      { label: 'ESTADOS', value: 'SEALED CLASS' },
+      { label: 'ASYNC', value: 'COROUTINES' },
     ],
   },
 ];

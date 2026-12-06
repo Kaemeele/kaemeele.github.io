@@ -5,7 +5,8 @@ import { PROJECTS, ProjectCard, ProjectCategory } from '../data/portfolioData';
 const FILTERS: { id: ProjectCategory; label: string }[] = [
   { id: 'all', label: 'Todos' },
   { id: 'fullstack', label: 'Full-Stack' },
-  { id: 'mobile', label: 'Mobile / Kotlin' },
+  { id: 'java-kotlin', label: 'Java / Kotlin' },
+  { id: 'mobile', label: 'Mobile / Android' },
   { id: 'microservices', label: 'Microservicios' },
 ];
 
@@ -83,7 +84,11 @@ export function ProjectsSection() {
                   ) : (
                     <div className="flex h-full w-full flex-col items-center justify-center gap-1.5 font-mono text-[11px] text-[#94A3B8]">
                       <Monitor className="h-5 w-5 text-[#E63946]" />
-                      <span>NATIVE ANDROID // 1280×720</span>
+                      <span>
+                        {project.categories.includes('mobile')
+                          ? 'NATIVE ANDROID // 1280×720'
+                          : 'JAVA / KOTLIN // CONSOLE & DESKTOP'}
+                      </span>
                     </div>
                   )}
                 </div>

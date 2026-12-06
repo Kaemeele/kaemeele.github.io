@@ -137,7 +137,7 @@ export function HeroHud() {
               </div>
               <div className="flex items-center gap-2 rounded bg-[#0D0D0F] px-3 py-2 text-[#94A3B8]">
                 <ShieldCheck className="h-3.5 w-3.5 text-[#FF7B00]" />
-                <span>5 Repos Activos</span>
+                <span>8+ Repos Activos</span>
               </div>
             </div>
           </div>
