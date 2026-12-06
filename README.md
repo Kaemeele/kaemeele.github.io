@@ -1,14 +1,19 @@
-# Portafolio Web — Camilo Pérez (@Kaemeele)
+# Portafolio — Camilo Pérez (@Kaemeele)
 
-Sitio web de portafolio personal con proyectos Full-Stack, Microservicios y Mobile (Android/Kotlin).
+Portafolio profesional con estética **Tactical HUD + TCG** desarrollado con **React, Vite, Tailwind CSS y Lucide Icons**.
 
-## Vista local
-Puedes abrir `index.html` directamente en tu navegador o servir la carpeta con cualquier servidor estático:
+## Desarrollo Local
 ```bash
-npx serve .
+npm install
+npm run dev
+```
+
+## Build de Producción
+```bash
+npm run build
 ```
 
 ## Publicar en GitHub Pages
-1. Cambia la visibilidad del repositorio a **Public** cuando estés listo para mostrarlo.
+1. Cambia la visibilidad del repositorio a **Public** cuando quieras publicarlo.
 2. En GitHub ve a **Settings → Pages → Source** y selecciona **GitHub Actions**.
-3. Quedará publicado automáticamente en `https://kaemeele.github.io`.
+3. Quedará publicado en `https://kaemeele.github.io`.

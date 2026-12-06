@@ -1,0 +1,163 @@
+export type ProjectCategory = 'all' | 'fullstack' | 'mobile' | 'microservices';
+
+export interface ProjectCard {
+  id: string;
+  code: string;
+  tier: 'S-RANK' | 'A-RANK' | 'B-RANK';
+  title: string;
+  subtitle: string;
+  categories: Exclude<ProjectCategory, 'all'>[];
+  summary: string;
+  highlights: string[];
+  stack: string[];
+  repoUrl: string;
+  metrics: { label: string; value: string }[];
+}
+
+export const OPERATOR_PROFILE = {
+  name: 'Camilo Pérez',
+  handle: 'Kaemeele',
+  role: 'Analista Programador | Desarrollador Full Stack & Mobile',
+  status: 'DISPONIBLE PARA PRÁCTICA PROFESIONAL / FULL STACK',
+  location: 'Santiago, Chile',
+  coords: '33.4489° S, 70.6693° W',
+  email: 'cmlprzst@gmail.com',
+  linkedin: 'https://www.linkedin.com/in/cmlprz/',
+  github: 'https://github.com/Kaemeele',
+  stats: [
+    { label: 'BACKEND / JAVA & SPRING', value: 92 },
+    { label: 'MOBILE / KOTLIN & COMPOSE', value: 88 },
+    { label: 'FRONTEND / REACT & TS', value: 86 },
+    { label: 'AUTOMATION / KUKA & DOCKER', value: 94 },
+  ],
+};
+
+export const PROJECTS: ProjectCard[] = [
+  {
+    id: 'bullycars',
+    code: 'OP-01 // MICROSERVICIOS',
+    tier: 'S-RANK',
+    title: 'BullyCars Full-Stack',
+    subtitle: 'Ecosistema Automotriz · 10 Microservicios + IA',
+    categories: ['fullstack', 'microservices'],
+    summary:
+      'Plataforma integral de estética automotriz y taller de alto desempeño con frontend React/TypeScript, API Node/Express con Gemini AI y 10 microservicios Spring Boot.',
+    highlights: [
+      '10 microservicios independientes en Java Spring Boot con Eureka Server, API Gateway, MySQL y Apache Kafka.',
+      'Frontend React 19 + TypeScript + Tailwind con panel de taller (BullyConnect), agenda de citas y asistente técnico BullyBot.',
+      'Orquestación completa en Docker Compose con proxy inverso Nginx y respaldo local automático.',
+    ],
+    stack: ['React', 'TypeScript', 'Spring Boot', 'Kafka', 'Docker', 'Gemini AI'],
+    repoUrl: 'https://github.com/Kaemeele/BullyCars',
+    metrics: [
+      { label: 'SERVICIOS', value: '10+' },
+      { label: 'ARQUITECTURA', value: 'EVENT-DRIVEN' },
+    ],
+  },
+  {
+    id: 'android-car-launcher',
+    code: 'OP-02 // ANDROID NATIVO',
+    tier: 'S-RANK',
+    title: 'Android Car Launcher',
+    subtitle: 'Launcher Automotriz · Kotlin & OBD2',
+    categories: ['mobile'],
+    summary:
+      'Launcher automotriz nativo desarrollado en Kotlin y Jetpack Compose (Material 3) optimizado para pantallas Android de vehículos (1280x720 landscape).',
+    highlights: [
+      'Telemetría GPS en tiempo real con LocationManager, brújula dinámica y alertas por límite de velocidad.',
+      'Cliente Bluetooth OBD2 (ELM327) con parser dedicado y suite de pruebas unitarias.',
+      'Control por voz (SpeechRecognizer) y respuestas habladas (TextToSpeech) con CI en GitHub Actions.',
+    ],
+    stack: ['Kotlin', 'Jetpack Compose', 'OBD2 ELM327', 'GPS', 'GitHub Actions'],
+    repoUrl: 'https://github.com/Kaemeele/android-car-launcher',
+    metrics: [
+      { label: 'PLATAFORMA', value: 'ANDROID' },
+      { label: 'CI/CD', value: 'GRADLE TESTS' },
+    ],
+  },
+  {
+    id: 'huertohogar',
+    code: 'OP-03 // E-COMMERCE',
+    tier: 'A-RANK',
+    title: 'HuertoHogar',
+    subtitle: 'Tienda Online Orgánica · Dual Backend',
+    categories: ['fullstack', 'microservices'],
+    summary:
+      'Plataforma e-commerce Full-Stack de productos orgánicos con React, Vite, API Express ligera y backend Java Spring Boot.',
+    highlights: [
+      'Arquitectura desacoplada con frontend React + Vite y proxy inverso Nginx.',
+      'Soporte para API Express ligera y backend Spring Boot en puerto 8080.',
+      'Despliegue contenerizado con Dockerfile multi-stage y Docker Compose.',
+    ],
+    stack: ['React', 'Vite', 'Express', 'Spring Boot', 'Docker', 'Nginx'],
+    repoUrl: 'https://github.com/Kaemeele/HuertoHogar',
+    metrics: [
+      { label: 'STACK', value: 'REACT + JAVA' },
+      { label: 'DEPLOY', value: 'DOCKER' },
+    ],
+  },
+  {
+    id: 'pokemongofullstack',
+    code: 'OP-04 // SEGURIDAD JWT',
+    tier: 'A-RANK',
+    title: 'PokemonGoFullStack',
+    subtitle: 'API REST Segura + Cliente React',
+    categories: ['fullstack', 'microservices'],
+    summary:
+      'Aplicación Full-Stack temática con autenticación stateless JWT en Spring Security, endpoints versionados y cliente React.',
+    highlights: [
+      'Autenticación y control de acceso basado en tokens JWT con filtros personalizados.',
+      'Controladores REST versionados (V1 / V2) y manejo global de excepciones.',
+      'Frontend React con rutas protegidas y gestión de estado de sesión.',
+    ],
+    stack: ['Java', 'Spring Boot', 'Spring Security', 'JWT', 'React'],
+    repoUrl: 'https://github.com/Kaemeele/PokemonGoFullStack',
+    metrics: [
+      { label: 'AUTH', value: 'JWT STATELESS' },
+      { label: 'API', value: 'V1 / V2' },
+    ],
+  },
+  {
+    id: 'biblioteca-fullstack',
+    code: 'OP-05 // CRUD ENTERPRISE',
+    tier: 'B-RANK',
+    title: 'Biblioteca Full-Stack',
+    subtitle: 'Gestión de Catálogo · Spring + React',
+    categories: ['fullstack'],
+    summary:
+      'Sistema de gestión de biblioteca estructurado en capas limpias con backend Spring Boot (Maven) y frontend React + Vite.',
+    highlights: [
+      'Separación clara en Controller, Service, Model y manejo centralizado de errores.',
+      'Cliente web React desacoplado con variables de entorno configurables.',
+    ],
+    stack: ['Java', 'Spring Boot', 'React', 'Vite', 'REST API'],
+    repoUrl: 'https://github.com/Kaemeele/biblioteca-fullstack',
+    metrics: [
+      { label: 'PATRÓN', value: 'MVC / CAPAS' },
+      { label: 'BUILD', value: 'MAVEN + VITE' },
+    ],
+  },
+];
+
+export const STACK_LOADOUT = [
+  {
+    slot: 'SLOT 01 // BACKEND & APIS',
+    title: 'Java, Spring Boot & Node.js',
+    items: ['Java 17+', 'Spring Boot', 'Spring Security / JWT', 'Spring Cloud (Eureka / Gateway)', 'Node.js & Express'],
+  },
+  {
+    slot: 'SLOT 02 // FRONTEND WEB',
+    title: 'React, TypeScript & Tailwind',
+    items: ['React 19', 'TypeScript', 'Vite', 'Tailwind CSS', 'HTML5 / CSS3'],
+  },
+  {
+    slot: 'SLOT 03 // MOBILE NATIVO',
+    title: 'Android & Kotlin',
+    items: ['Kotlin', 'Jetpack Compose', 'Material 3', 'MVVM / Servicios', 'Bluetooth OBD2 & GPS'],
+  },
+  {
+    slot: 'SLOT 04 // INFRA & AUTOMATIZACIÓN',
+    title: 'DevOps, Datos & Robótica KUKA',
+    items: ['Docker & Compose', 'Nginx', 'MySQL & Kafka', 'GitHub Actions CI', 'Robots KUKA & Automatización'],
+  },
+];
