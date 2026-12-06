@@ -6,6 +6,7 @@ export interface ProjectCard {
   tier: 'S-RANK' | 'A-RANK' | 'B-RANK';
   title: string;
   subtitle: string;
+  image?: string;
   categories: Exclude<ProjectCategory, 'all'>[];
   summary: string;
   highlights: string[];
@@ -39,6 +40,7 @@ export const PROJECTS: ProjectCard[] = [
     tier: 'S-RANK',
     title: 'BullyCars Full-Stack',
     subtitle: 'Ecosistema Automotriz · 10 Microservicios + IA',
+    image: '/screenshots/bullycars.png',
     categories: ['fullstack', 'microservices'],
     summary:
       'Plataforma integral de estética automotriz y taller de alto desempeño con frontend React/TypeScript, API Node/Express con Gemini AI y 10 microservicios Spring Boot.',
@@ -81,6 +83,7 @@ export const PROJECTS: ProjectCard[] = [
     tier: 'A-RANK',
     title: 'HuertoHogar',
     subtitle: 'Tienda Online Orgánica · Dual Backend',
+    image: '/screenshots/huertohogar.png',
     categories: ['fullstack', 'microservices'],
     summary:
       'Plataforma e-commerce Full-Stack de productos orgánicos con React, Vite, API Express ligera y backend Java Spring Boot.',
@@ -102,6 +105,7 @@ export const PROJECTS: ProjectCard[] = [
     tier: 'A-RANK',
     title: 'PokemonGoFullStack',
     subtitle: 'API REST Segura + Cliente React',
+    image: '/screenshots/pokemongo.png',
     categories: ['fullstack', 'microservices'],
     summary:
       'Aplicación Full-Stack temática con autenticación stateless JWT en Spring Security, endpoints versionados y cliente React.',
@@ -123,6 +127,7 @@ export const PROJECTS: ProjectCard[] = [
     tier: 'B-RANK',
     title: 'Biblioteca Full-Stack',
     subtitle: 'Gestión de Catálogo · Spring + React',
+    image: '/screenshots/biblioteca.png',
     categories: ['fullstack'],
     summary:
       'Sistema de gestión de biblioteca estructurado en capas limpias con backend Spring Boot (Maven) y frontend React + Vite.',

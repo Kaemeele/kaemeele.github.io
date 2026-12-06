@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ExternalLink, Layers, X, ChevronRight } from 'lucide-react';
+import { ExternalLink, Layers, X, ChevronRight, Monitor } from 'lucide-react';
 import { PROJECTS, ProjectCard, ProjectCategory } from '../data/portfolioData';
 
 const FILTERS: { id: ProjectCategory; label: string }[] = [
@@ -66,6 +66,26 @@ export function ProjectsSection() {
                   <span className="rounded border border-[#FF7B00]/40 bg-[#FF7B00]/10 px-2 py-0.5 font-mono text-[10px] font-bold text-[#FF7B00]">
                     {project.tier}
                   </span>
+                </div>
+
+                {/* TCG Visual Frame */}
+                <div className="mb-4 aspect-video w-full overflow-hidden rounded-lg border border-[#F1F5F9]/10 bg-[#0D0D0F]">
+                  {project.image ? (
+                    <img
+                      src={project.image}
+                      alt={`Vista previa de ${project.title}`}
+                      loading="lazy"
+                      className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
+                      onError={(e) => {
+                        e.currentTarget.style.display = 'none';
+                      }}
+                    />
+                  ) : (
+                    <div className="flex h-full w-full flex-col items-center justify-center gap-1.5 font-mono text-[11px] text-[#94A3B8]">
+                      <Monitor className="h-5 w-5 text-[#E63946]" />
+                      <span>NATIVE ANDROID // 1280×720</span>
+                    </div>
+                  )}
                 </div>
 
                 <h3 className="text-xl font-bold text-[#F1F5F9] group-hover:text-[#FF7B00] transition-colors">
@@ -150,6 +170,15 @@ export function ProjectsSection() {
             </span>
             <h3 className="mt-1 text-2xl font-extrabold text-[#F1F5F9]">{selected.title}</h3>
             <p className="mt-1 font-mono text-xs text-[#E63946]">{selected.subtitle}</p>
+            {selected.image && (
+              <div className="mt-4 aspect-video w-full overflow-hidden rounded-lg border border-[#F1F5F9]/10 bg-[#0D0D0F]">
+                <img
+                  src={selected.image}
+                  alt={`Vista previa de ${selected.title}`}
+                  className="h-full w-full object-cover object-top"
+                />
+              </div>
+            )}
             <p className="mt-4 text-sm leading-relaxed text-[#94A3B8]">{selected.summary}</p>
 
             <div className="mt-5 rounded-lg border border-[#F1F5F9]/10 bg-[#0D0D0F] p-4">

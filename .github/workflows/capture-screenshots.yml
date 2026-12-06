@@ -1,0 +1,81 @@
+name: Capture Project Screenshots
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout portfolio repo
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install Playwright Chromium
+        run: |
+          npm init -y --prefix /tmp/pw
+          npm install --prefix /tmp/pw playwright
+          /tmp/pw/node_modules/.bin/playwright install chromium
+
+      - name: Write screenshot helper script
+        run: |
+          cat << 'EOF' > /tmp/pw/snap.mjs
+          import { chromium } from 'playwright';
+
+          const [url, outPath] = process.argv.slice(2);
+          const browser = await chromium.launch();
+          const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
+          await page.goto(url, { waitUntil: 'networkidle', timeout: 30000 }).catch(() => {});
+          await page.waitForTimeout(2000);
+          await page.screenshot({ path: outPath, fullPage: false });
+          await browser.close();
+          console.log('Saved:', outPath);
+          EOF
+
+      - name: Capture web projects
+        run: |
+          mkdir -p public/screenshots
+          capture_project() {
+            local repo="$1"
+            local subdir="$2"
+            local outname="$3"
+            echo "=== Capturing $repo ($subdir) ==="
+            rm -rf /tmp/target_repo
+            git clone --depth 1 "https://github.com/Kaemeele/${repo}.git" /tmp/target_repo
+            cd "/tmp/target_repo/${subdir}"
+            npm install --no-audit --no-fund
+            npx vite --port 4173 --host 127.0.0.1 >/tmp/vite.log 2>&1 &
+            VITE_PID=$!
+            for i in $(seq 1 30); do
+              if curl -s http://127.0.0.1:4173 >/dev/null; then break; fi
+              sleep 1
+            done
+            NODE_PATH=/tmp/pw/node_modules node /tmp/pw/snap.mjs http://127.0.0.1:4173 "${GITHUB_WORKSPACE}/public/screenshots/${outname}.png"
+            kill $VITE_PID || true
+            wait $VITE_PID 2>/dev/null || true
+            cd "${GITHUB_WORKSPACE}"
+          }
+
+          capture_project "BullyCars" "frontend" "bullycars"
+          capture_project "HuertoHogar" "huertohogar-app" "huertohogar"
+          capture_project "PokemonGoFullStack" "pokemon-web" "pokemongo"
+          capture_project "biblioteca-fullstack" "frontend" "biblioteca"
+
+      - name: Commit and push screenshots
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add public/screenshots
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "chore: capture project screenshots via Playwright"
+            git push
+          fi
