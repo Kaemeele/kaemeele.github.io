@@ -39,7 +39,9 @@ jobs:
           });
 
           if (mode === 'biblioteca') {
-            await page.route('**/api/**', async (route) => {
+            await page.route('**/*', async (route) => {
+              const req = route.request();
+              if (!['xhr', 'fetch'].includes(req.resourceType())) return route.continue();
               const books = [
                 { id: 1, title: 'Clean Code', author: 'Robert C. Martin', isbn: '978-0132350884', year: 2008, available: true },
                 { id: 2, title: 'Designing Data-Intensive Applications', author: 'Martin Kleppmann', isbn: '978-1449373320', year: 2017, available: true },
@@ -55,7 +57,9 @@ jobs:
           }
 
           if (mode === 'huertohogar') {
-            await page.route('**/api/**', async (route) => {
+            await page.route('**/*', async (route) => {
+              const req = route.request();
+              if (!['xhr', 'fetch'].includes(req.resourceType())) return route.continue();
               const products = [
                 { id: 1, name: 'Palta Hass Orgánica', category: 'Frutas', price: 4990, stock: 25, unit: 'kg' },
                 { id: 2, name: 'Tomate Limachino', category: 'Verduras', price: 2490, stock: 40, unit: 'kg' },
@@ -86,29 +90,30 @@ jobs:
             local repo="$1"
             local subdir="$2"
             local outname="$3"
-            echo "=== Capturing $repo ($subdir) ==="
+            local port="$4"
+            echo "=== Capturing $repo ($subdir) on port $port ==="
             local dir="/tmp/repo_${outname}"
             rm -rf "$dir"
             git clone --depth 1 "https://github.com/Kaemeele/${repo}.git" "$dir"
             cd "${dir}/${subdir}"
             npm install --no-audit --no-fund
-            npx vite --port 4173 --host 127.0.0.1 >/tmp/vite.log 2>&1 &
+            npx vite --port "$port" --host 127.0.0.1 >/tmp/vite.log 2>&1 &
             VITE_PID=$!
             for i in $(seq 1 30); do
-              if curl -s http://127.0.0.1:4173 >/dev/null; then break; fi
+              if curl -s "http://127.0.0.1:${port}" >/dev/null; then break; fi
               sleep 1
             done
-            NODE_PATH=/tmp/pw/node_modules node /tmp/pw/snap.mjs http://127.0.0.1:4173 "${GITHUB_WORKSPACE}/public/screenshots/${outname}.png" "${outname}"
+            NODE_PATH=/tmp/pw/node_modules node /tmp/pw/snap.mjs "http://127.0.0.1:${port}" "${GITHUB_WORKSPACE}/public/screenshots/${outname}.png" "${outname}"
             kill $VITE_PID || true
             pkill -f "vite" || true
             sleep 1
             cd "${GITHUB_WORKSPACE}"
           }
 
-          capture_project "BullyCars" "frontend" "bullycars"
-          capture_project "HuertoHogar" "huertohogar-app" "huertohogar"
-          capture_project "PokemonGoFullStack" "pokemon-web" "pokemongo"
-          capture_project "biblioteca-fullstack" "frontend" "biblioteca"
+          capture_project "BullyCars" "frontend" "bullycars" 4173
+          capture_project "HuertoHogar" "huertohogar-app" "huertohogar" 4174
+          capture_project "PokemonGoFullStack" "pokemon-web" "pokemongo" 4175
+          capture_project "biblioteca-fullstack" "frontend" "biblioteca" 4176
 
       - name: Commit and push screenshots
         run: |
