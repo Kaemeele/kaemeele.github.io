@@ -87,6 +87,7 @@ export const PROJECTS: ProjectCard[] = [
     tier: 'S-RANK',
     title: 'Android Car Launcher',
     subtitle: 'Launcher Automotriz · Kotlin & OBD2',
+    image: '/screenshots/android-car-launcher.svg',
     categories: ['mobile'],
     summary:
       'Launcher automotriz nativo desarrollado en Kotlin y Jetpack Compose (Material 3) optimizado para pantallas Android de vehículos (1280x720 landscape).',
