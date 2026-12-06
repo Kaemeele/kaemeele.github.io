@@ -123,6 +123,9 @@ jobs:
           capture_project "PokemonGoFullStack" "pokemon-web" "pokemongo" 4175
           capture_project "biblioteca-fullstack" "frontend" "biblioteca" 4176
 
+          echo "=== Capturing Wild & Tame TCG (Vercel live) ==="
+          NODE_PATH=/tmp/pw/node_modules node /tmp/pw/snap.mjs "https://wild-and-tame.vercel.app/" "${GITHUB_WORKSPACE}/public/screenshots/wild-and-tame.png" "wild-and-tame"
+
       - name: Commit and push screenshots
         run: |
           git config user.name "github-actions[bot]"

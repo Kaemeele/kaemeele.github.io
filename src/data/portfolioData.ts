@@ -42,6 +42,7 @@ export const PROJECTS: ProjectCard[] = [
     tier: 'S-RANK',
     title: 'Wild & Tame TCG',
     subtitle: 'Full-Stack Web Game · Realtime PvP',
+    image: '/screenshots/wild-and-tame.png',
     categories: ['fullstack'],
     summary:
       'Juego de cartas coleccionables (TCG) competitivo en navegador con combates tácticos por líneas, gestión de recursos, deckbuilder oficial de 40 cartas, modo contra IA y duelos PvP multijugador en tiempo real mediante salas con código de 4 letras, presencia en vivo y sincronización autoritativa por host.',
