@@ -11,7 +11,9 @@ export interface ProjectCard {
   summary: string;
   highlights: string[];
   stack: string[];
-  repoUrl: string;
+  repoUrl?: string;
+  demoUrl?: string;
+  isPrivateRepo?: boolean;
   metrics: { label: string; value: string }[];
 }
 
@@ -34,6 +36,28 @@ export const OPERATOR_PROFILE = {
 };
 
 export const PROJECTS: ProjectCard[] = [
+  {
+    id: 'wild-and-tame',
+    code: 'OP-00 // REALTIME PVP GAME',
+    tier: 'S-RANK',
+    title: 'Wild & Tame TCG',
+    subtitle: 'Full-Stack Web Game · Realtime PvP',
+    categories: ['fullstack'],
+    summary:
+      'Juego de cartas coleccionables (TCG) competitivo en navegador con combates tácticos por líneas, gestión de recursos, deckbuilder oficial de 40 cartas, modo contra IA y duelos PvP multijugador en tiempo real mediante salas con código de 4 letras, presencia en vivo y sincronización autoritativa por host.',
+    highlights: [
+      'Combates tácticos por líneas, gestión de recursos y deckbuilder oficial de 40 cartas.',
+      'Modo PvE contra IA y duelos PvP multijugador en tiempo real con salas de 4 letras.',
+      'Presencia en vivo y sincronización autoritativa por host sobre Supabase Realtime y WebSockets.',
+    ],
+    stack: ['React', 'Vite', 'TypeScript', 'Tailwind CSS', 'Supabase Realtime', 'WebSockets', 'Vercel'],
+    demoUrl: 'https://wild-and-tame.vercel.app/',
+    isPrivateRepo: true,
+    metrics: [
+      { label: 'MODOS', value: 'IA + PVP LIVE' },
+      { label: 'SYNC', value: 'WEBSOCKETS' },
+    ],
+  },
   {
     id: 'bullycars',
     code: 'OP-01 // MICROSERVICIOS',
@@ -210,13 +234,13 @@ export const PROJECTS: ProjectCard[] = [
 export const STACK_LOADOUT = [
   {
     slot: 'SLOT 01 // BACKEND & APIS',
-    title: 'Java, Spring Boot & Node.js',
-    items: ['Java 17+', 'Spring Boot', 'Spring Security / JWT', 'Spring Cloud (Eureka / Gateway)', 'Node.js & Express'],
+    title: 'Java 21, Spring Boot & Realtime',
+    items: ['Java 21', 'Spring Boot', 'Spring Security / JWT', 'Supabase Realtime', 'WebSockets', 'Node.js & Express'],
   },
   {
     slot: 'SLOT 02 // FRONTEND WEB',
     title: 'React, TypeScript & Tailwind',
-    items: ['React 19', 'TypeScript', 'Vite', 'Tailwind CSS', 'HTML5 / CSS3'],
+    items: ['React', 'Vite', 'TypeScript', 'Tailwind CSS', 'HTML5 / CSS3'],
   },
   {
     slot: 'SLOT 03 // MOBILE NATIVO',
@@ -224,8 +248,8 @@ export const STACK_LOADOUT = [
     items: ['Kotlin', 'Jetpack Compose', 'Material 3', 'MVVM / Servicios', 'Bluetooth OBD2 & GPS'],
   },
   {
-    slot: 'SLOT 04 // INFRA & AUTOMATIZACIÓN',
-    title: 'DevOps, Datos & Robótica KUKA',
-    items: ['Docker & Compose', 'Nginx', 'MySQL & Kafka', 'GitHub Actions CI', 'Robots KUKA & Automatización'],
+    slot: 'SLOT 04 // DATOS, CLOUD & KUKA',
+    title: 'Bases de Datos, Cloud & Robótica',
+    items: ['MySQL & Oracle PL/SQL', 'Docker & Compose', 'Vercel & AWS', 'GitHub Actions CI', 'Robots KUKA & Automatización'],
   },
 ];

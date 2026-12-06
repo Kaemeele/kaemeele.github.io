@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ExternalLink, Layers, X, ChevronRight, Monitor } from 'lucide-react';
+import { ExternalLink, Layers, X, ChevronRight, Monitor, Lock, Play } from 'lucide-react';
 import { PROJECTS, ProjectCard, ProjectCategory } from '../data/portfolioData';
 
 const FILTERS: { id: ProjectCategory; label: string }[] = [
@@ -85,9 +85,11 @@ export function ProjectsSection() {
                     <div className="flex h-full w-full flex-col items-center justify-center gap-1.5 font-mono text-[11px] text-[#94A3B8]">
                       <Monitor className="h-5 w-5 text-[#E63946]" />
                       <span>
-                        {project.categories.includes('mobile')
-                          ? 'NATIVE ANDROID // 1280×720'
-                          : 'JAVA / KOTLIN // CONSOLE & DESKTOP'}
+                        {project.demoUrl
+                          ? 'LIVE WEB GAME // REALTIME PVP'
+                          : project.categories.includes('mobile')
+                            ? 'NATIVE ANDROID // 1280×720'
+                            : 'JAVA / KOTLIN // CONSOLE & DESKTOP'}
                       </span>
                     </div>
                   )}
@@ -124,24 +126,47 @@ export function ProjectsSection() {
                 </div>
 
                 {/* Card Footer */}
-                <div className="flex items-center justify-between border-t border-[#F1F5F9]/10 pt-4">
-                  <button
-                    type="button"
-                    onClick={() => setSelected(project)}
-                    className="inline-flex items-center gap-1 font-mono text-xs font-bold text-[#FF7B00] hover:underline cursor-pointer"
-                  >
-                    <Layers className="h-3.5 w-3.5" />
-                    Inspeccionar
-                    <ChevronRight className="h-3.5 w-3.5" />
-                  </button>
-                  <a
-                    href={project.repoUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1 font-mono text-xs text-[#94A3B8] hover:text-[#F1F5F9]"
-                  >
-                    Código <ExternalLink className="h-3.5 w-3.5" />
-                  </a>
+                <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#F1F5F9]/10 pt-4">
+                  <div className="flex items-center gap-3">
+                    {project.demoUrl && (
+                      <a
+                        href={project.demoUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1.5 rounded bg-[#FF7B00] px-3 py-1.5 font-mono text-[11px] font-bold uppercase tracking-wider text-[#0D0D0F] transition-colors hover:bg-[#ff9129]"
+                      >
+                        <Play className="h-3 w-3" />
+                        Ver Demo
+                      </a>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => setSelected(project)}
+                      className="inline-flex items-center gap-1 font-mono text-xs font-bold text-[#FF7B00] hover:underline cursor-pointer"
+                    >
+                      <Layers className="h-3.5 w-3.5" />
+                      Inspeccionar
+                      <ChevronRight className="h-3.5 w-3.5" />
+                    </button>
+                  </div>
+                  {project.isPrivateRepo || !project.repoUrl ? (
+                    <span
+                      aria-disabled="true"
+                      className="inline-flex items-center gap-1 rounded border border-[#F1F5F9]/10 bg-[#0D0D0F] px-2.5 py-1 font-mono text-[10px] text-[#94A3B8]"
+                    >
+                      <Lock className="h-3 w-3 text-[#E63946]" />
+                      Código Privado (Bajo solicitud)
+                    </span>
+                  ) : (
+                    <a
+                      href={project.repoUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex items-center gap-1 font-mono text-xs text-[#94A3B8] hover:text-[#F1F5F9]"
+                    >
+                      Código <ExternalLink className="h-3.5 w-3.5" />
+                    </a>
+                  )}
                 </div>
               </div>
             </article>
@@ -211,16 +236,37 @@ export function ProjectsSection() {
               ))}
             </div>
 
-            <div className="mt-6 flex justify-end">
-              <a
-                href={selected.repoUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex items-center gap-2 rounded-md bg-[#FF7B00] px-4 py-2.5 font-mono text-xs font-bold uppercase tracking-wider text-[#0D0D0F] hover:bg-[#ff9129]"
-              >
-                Abrir en GitHub
-                <ExternalLink className="h-3.5 w-3.5" />
-              </a>
+            <div className="mt-6 flex flex-wrap items-center justify-end gap-3">
+              {selected.demoUrl && (
+                <a
+                  href={selected.demoUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 rounded-md bg-[#FF7B00] px-4 py-2.5 font-mono text-xs font-bold uppercase tracking-wider text-[#0D0D0F] hover:bg-[#ff9129]"
+                >
+                  <Play className="h-3.5 w-3.5" />
+                  Ver Demo en Vivo
+                </a>
+              )}
+              {selected.isPrivateRepo || !selected.repoUrl ? (
+                <span
+                  aria-disabled="true"
+                  className="inline-flex items-center gap-2 rounded-md border border-[#F1F5F9]/15 bg-[#0D0D0F] px-4 py-2.5 font-mono text-xs text-[#94A3B8]"
+                >
+                  <Lock className="h-3.5 w-3.5 text-[#E63946]" />
+                  Código Privado (Bajo solicitud)
+                </span>
+              ) : (
+                <a
+                  href={selected.repoUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 rounded-md bg-[#FF7B00] px-4 py-2.5 font-mono text-xs font-bold uppercase tracking-wider text-[#0D0D0F] hover:bg-[#ff9129]"
+                >
+                  Abrir en GitHub
+                  <ExternalLink className="h-3.5 w-3.5" />
+                </a>
+              )}
             </div>
           </div>
         </div>
