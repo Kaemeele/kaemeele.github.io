@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" font-family="JetBrains Mono, Consolas, monospace">
+  <rect width="1280" height="720" fill="#0D0D0F"/>
+  <!-- Window Frame -->
+  <rect x="60" y="48" width="1160" height="624" rx="18" fill="#16171C" stroke="#262936" stroke-width="2"/>
+  <rect x="60" y="48" width="1160" height="52" rx="18" fill="#1D2028"/>
+  <circle cx="96" cy="74" r="7" fill="#E63946"/>
+  <circle cx="122" cy="74" r="7" fill="#FF7B00"/>
+  <circle cx="148" cy="74" r="7" fill="#10B981"/>
+  <text x="640" y="80" fill="#94A3B8" font-size="15" font-weight="700" text-anchor="middle">SaludTotal.kt — Gestión de Boxes Médicos</text>
+
+  <!-- Title -->
+  <text x="104" y="148" fill="#10B981" font-size="22" font-weight="700">SALUDTOTAL // MONITOR DE BOXES Y TURNO</text>
+  <text x="104" y="182" fill="#94A3B8" font-size="15">sealed class EstadoBox { Libre, Ocupado, EnProceso, FueraDeServicio }</text>
+
+  <!-- 3 Box Cards -->
+  <rect x="104" y="216" width="338" height="230" rx="14" fill="#0D0D0F" stroke="#10B981" stroke-opacity="0.5" stroke-width="1.5"/>
+  <text x="130" y="254" fill="#94A3B8" font-size="13">CÓDIGO: RN12PA</text>
+  <text x="130" y="288" fill="#F1F5F9" font-size="22" font-weight="800">BoxGeneral</text>
+  <text x="130" y="324" fill="#94A3B8" font-size="15">Tarifa: $8.000/hr</text>
+  <text x="130" y="354" fill="#94A3B8" font-size="15">Previsión: Isapre (-20%)</text>
+  <rect x="130" y="384" width="120" height="32" rx="8" fill="#10B981" fill-opacity="0.2"/>
+  <text x="190" y="405" fill="#10B981" font-size="13" font-weight="700" text-anchor="middle">LIBRE</text>
+
+  <rect x="471" y="216" width="338" height="230" rx="14" fill="#0D0D0F" stroke="#FF7B00" stroke-opacity="0.5" stroke-width="1.5"/>
+  <text x="497" y="254" fill="#94A3B8" font-size="13">CÓDIGO: ES44CL</text>
+  <text x="497" y="288" fill="#F1F5F9" font-size="22" font-weight="800">BoxEspecialidad</text>
+  <text x="497" y="324" fill="#94A3B8" font-size="15">Tarifa: $15.000/hr</text>
+  <text x="497" y="354" fill="#94A3B8" font-size="15">Tiempo: 45 min</text>
+  <rect x="497" y="384" width="140" height="32" rx="8" fill="#FF7B00" fill-opacity="0.2"/>
+  <text x="567" y="405" fill="#FF7B00" font-size="13" font-weight="700" text-anchor="middle">EN PROCESO</text>
+
+  <rect x="838" y="216" width="338" height="230" rx="14" fill="#0D0D0F" stroke="#E63946" stroke-opacity="0.5" stroke-width="1.5"/>
+  <text x="864" y="254" fill="#94A3B8" font-size="13">CÓDIGO: UR09ST</text>
+  <text x="864" y="288" fill="#F1F5F9" font-size="22" font-weight="800">BoxUrgencia</text>
+  <text x="864" y="324" fill="#94A3B8" font-size="15">Prioridad: Crítica</text>
+  <text x="864" y="354" fill="#94A3B8" font-size="15">Sensor O₂: Activo (delay)</text>
+  <rect x="864" y="384" width="120" height="32" rx="8" fill="#E63946" fill-opacity="0.2"/>
+  <text x="924" y="405" fill="#E63946" font-size="13" font-weight="700" text-anchor="middle">OCUPADO</text>
+
+  <!-- Summary Footer -->
+  <rect x="104" y="476" width="1072" height="156" rx="12" fill="#0D0D0F" stroke="#232733" stroke-width="1.5"/>
+  <text x="132" y="514" fill="#38BDF8" font-size="15">[kotlinx.coroutines] Lectura de sensores físicos completada sin bloqueo.</text>
+  <text x="132" y="550" fill="#F1F5F9" font-size="15">Cierre de turno (sumOf / groupBy): 18 atenciones · Recaudación: $246.000 CLP</text>
+  <text x="132" y="586" fill="#10B981" font-size="15">✓ Polimorfismo calcularSubtotal() + try/catch activo</text>
+</svg>

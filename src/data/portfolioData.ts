@@ -174,6 +174,7 @@ export const PROJECTS: ProjectCard[] = [
     tier: 'A-RANK',
     title: 'Proyectos Java Duoc UC',
     subtitle: 'POO, Swing, MVC, DAO & MySQL JDBC',
+    image: '/screenshots/duoc-java.svg',
     categories: ['java-kotlin'],
     summary:
       'Colección de proyectos en Java aplicando Programación Orientada a Objetos, interfaces gráficas en Swing, patrón MVC/DAO y persistencia con MySQL JDBC.',
@@ -195,6 +196,7 @@ export const PROJECTS: ProjectCard[] = [
     tier: 'A-RANK',
     title: 'CoWorkHub',
     subtitle: 'Gestión de Coworking · Corrutinas & Tests',
+    image: '/screenshots/coworkhub.svg',
     categories: ['java-kotlin'],
     summary:
       'Sistema en Kotlin para la gestión de espacios de coworking con Programación Orientada a Objetos, operaciones asíncronas mediante corrutinas y pruebas unitarias.',
@@ -216,6 +218,7 @@ export const PROJECTS: ProjectCard[] = [
     tier: 'A-RANK',
     title: 'SaludTotal',
     subtitle: 'Gestión de Boxes Médicos · Sealed Class',
+    image: '/screenshots/saludtotal.svg',
     categories: ['java-kotlin'],
     summary:
       'Aplicación de consola en Kotlin para gestionar ingreso, salida, cálculo de tarifas y cierre de turno de boxes médicos con estados tipados y corrutinas.',

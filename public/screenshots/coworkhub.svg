@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720" font-family="JetBrains Mono, Consolas, monospace">
+  <rect width="1280" height="720" fill="#0D0D0F"/>
+  <!-- Window Frame -->
+  <rect x="60" y="48" width="1160" height="624" rx="18" fill="#16171C" stroke="#262936" stroke-width="2"/>
+  <rect x="60" y="48" width="1160" height="52" rx="18" fill="#1D2028"/>
+  <circle cx="96" cy="74" r="7" fill="#E63946"/>
+  <circle cx="122" cy="74" r="7" fill="#FF7B00"/>
+  <circle cx="148" cy="74" r="7" fill="#10B981"/>
+  <text x="640" y="80" fill="#94A3B8" font-size="15" font-weight="700" text-anchor="middle">CoWorkHub.kt — Kotlin Console &amp; Coroutines</text>
+
+  <!-- Terminal Header -->
+  <text x="104" y="150" fill="#FF7B00" font-size="22" font-weight="700">$ ./gradlew run --console=plain</text>
+  <text x="104" y="188" fill="#94A3B8" font-size="16">=== SISTEMA DE GESTIÓN DE COWORKING (KOTLIN + COROUTINES) ===</text>
+
+  <!-- Table Box -->
+  <rect x="104" y="216" width="1072" height="260" rx="12" fill="#0D0D0F" stroke="#232733" stroke-width="1.5"/>
+  <text x="132" y="254" fill="#FF7B00" font-size="15" font-weight="700">ID      ESPACIO                 CAPACIDAD   TARIFA/HR    ESTADO</text>
+  <line x1="132" y1="270" x2="1148" y2="270" stroke="#232733" stroke-width="1.5"/>
+
+  <text x="132" y="308" fill="#F1F5F9" font-size="16">CW-01   Sala Directorio Norte    12 pers.    $25.000     </text>
+  <rect x="850" y="288" width="130" height="28" rx="6" fill="#10B981" fill-opacity="0.18"/>
+  <text x="915" y="307" fill="#10B981" font-size="13" font-weight="700" text-anchor="middle">DISPONIBLE</text>
+
+  <text x="132" y="356" fill="#F1F5F9" font-size="16">CW-02   Cabina Focus Individual   1 pers.     $7.500     </text>
+  <rect x="850" y="336" width="130" height="28" rx="6" fill="#E63946" fill-opacity="0.18"/>
+  <text x="915" y="355" fill="#E63946" font-size="13" font-weight="700" text-anchor="middle">RESERVADO</text>
+
+  <text x="132" y="404" fill="#F1F5F9" font-size="16">CW-03   Open Desk Zona Tech       8 pers.    $12.000     </text>
+  <rect x="850" y="384" width="130" height="28" rx="6" fill="#10B981" fill-opacity="0.18"/>
+  <text x="915" y="403" fill="#10B981" font-size="13" font-weight="700" text-anchor="middle">DISPONIBLE</text>
+
+  <text x="132" y="452" fill="#F1F5F9" font-size="16">CW-04   Auditorio Eventos        40 pers.    $65.000     </text>
+  <rect x="850" y="432" width="154" height="28" rx="6" fill="#FF7B00" fill-opacity="0.18"/>
+  <text x="927" y="451" fill="#FF7B00" font-size="13" font-weight="700" text-anchor="middle">EN MANTENCIÓN</text>
+
+  <!-- Async Coroutine Output -->
+  <rect x="104" y="504" width="1072" height="128" rx="12" fill="#0D0D0F" stroke="#232733" stroke-width="1.5"/>
+  <text x="132" y="542" fill="#38BDF8" font-size="15">[CoroutineScope] Validando disponibilidad asíncrona para CW-01...</text>
+  <text x="132" y="576" fill="#10B981" font-size="15">✓ Reserva confirmada · Total calculado: $50.000 (2 hrs)</text>
+  <text x="132" y="610" fill="#94A3B8" font-size="15">$ ./gradlew test  →  12 tests executed, 12 passed (100%)</text>
+</svg>
