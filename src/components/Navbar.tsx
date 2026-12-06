@@ -9,12 +9,12 @@ const NAV_ITEMS = [
   { label: 'Contacto', href: '#contacto' },
 ];
 
-export function Navbar() {
-  const [open, setOpen] = useState(false);
+interface NavbarProps {
+  onOpenCv: () => void;
+}
 
-  const handleDownloadCv = () => {
-    window.print();
-  };
+export function Navbar({ onOpenCv }: NavbarProps) {
+  const [open, setOpen] = useState(false);
 
   return (
     <header className="fixed top-0 inset-x-0 z-50 border-b border-[#F1F5F9]/10 bg-[#0D0D0F]/80 backdrop-blur-md">
@@ -44,7 +44,7 @@ export function Navbar() {
           ))}
           <button
             type="button"
-            onClick={handleDownloadCv}
+            onClick={onOpenCv}
             className="inline-flex items-center gap-2 rounded-md bg-[#FF7B00] px-4 py-2 font-mono text-xs font-bold uppercase tracking-wider text-[#0D0D0F] transition-all hover:bg-[#ff9129] hover:shadow-[0_0_20px_rgba(255,123,0,0.35)] cursor-pointer"
           >
             <FileDown className="h-3.5 w-3.5" />
@@ -79,7 +79,7 @@ export function Navbar() {
               type="button"
               onClick={() => {
                 setOpen(false);
-                handleDownloadCv();
+                onOpenCv();
               }}
               className="mt-2 inline-flex items-center justify-center gap-2 rounded-md bg-[#FF7B00] px-4 py-2.5 font-mono text-xs font-bold uppercase tracking-wider text-[#0D0D0F]"
             >
